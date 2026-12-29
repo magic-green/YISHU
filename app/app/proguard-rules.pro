@@ -1,0 +1,3 @@
+-keep class com.yishu.memoir.net.** { *; }
+-dontwarn okhttp3.**
+-dontwarn okio.**

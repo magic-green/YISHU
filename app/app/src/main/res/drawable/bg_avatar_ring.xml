@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 头像底：暖褐到琥珀的斜向渐变 + 铜金描边（米黄羊皮纸底上协调） -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="oval">
+    <gradient
+        android:angle="315"
+        android:startColor="#B8935E"
+        android:centerColor="#9A6B2F"
+        android:endColor="#6E4A1E"
+        android:type="linear" />
+    <stroke android:width="1.5dp" android:color="@color/warm_primary" />
+</shape>

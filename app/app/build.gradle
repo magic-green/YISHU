@@ -1,0 +1,97 @@
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+}
+
+def loadStoreProps = { String envKey ->
+    def props = new Properties()
+    def path = System.getenv(envKey)
+    if (path) {
+        def f = file(path)
+        if (f.exists()) {
+            f.withInputStream { props.load(it) }
+        }
+    }
+    return props
+}
+def memoirKsProps = loadStoreProps("MEMOIR_KEYSTORE_PROPS")
+
+android {
+    namespace 'com.yishu.memoir'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.yishu.memoir"
+        minSdk 29
+        targetSdk 33
+
+        // 版本号：与 version.json 保持一致
+        versionCode 1
+        versionName "1.0.0"
+
+        // 默认服务器地址（部署后改成自己的域名或 IP；也可在 APP 登录页修改）
+        buildConfigField "String", "MEMOIR_BASE_URL", "\"https://your-server.example.com\""
+        buildConfigField "String", "MEMOIR_PAIR_ID", "\"1\""
+        buildConfigField "String", "MEMOIR_TOKEN", "\"\""
+    }
+
+    signingConfigs {
+        release {
+            if (memoirKsProps["storeFile"]) {
+                storeFile file(memoirKsProps["storeFile"])
+                storePassword memoirKsProps["storePassword"]
+                keyAlias memoirKsProps["keyAlias"]
+                keyPassword memoirKsProps["keyPassword"]
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            // 正式包使用独立签名密钥（通过环境变量 MEMOIR_KEYSTORE_PROPS 指定）；
+            // 未提供密钥文件时退回 debug 签名，仅用于本地调试。
+            signingConfig memoirKsProps["storeFile"] ? signingConfigs.release : signingConfigs.debug
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+        debug {
+            applicationIdSuffix ".debug"
+        }
+    }
+
+    applicationVariants.all { variant ->
+        variant.outputs.all { output ->
+            outputFileName = "YISHU-v${variant.versionName}-${variant.buildType.name}.apk"
+        }
+    }
+
+    buildFeatures {
+        buildConfig true
+        viewBinding true
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    kotlinOptions {
+        jvmTarget = '1.8'
+    }
+}
+
+dependencies {
+    implementation 'androidx.core:core-ktx:1.12.0'
+    implementation 'androidx.appcompat:appcompat:1.6.1'
+    implementation 'com.google.android.material:material:1.10.0'
+    implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
+    implementation 'androidx.recyclerview:recyclerview:1.3.2'
+    implementation 'androidx.swiperefreshlayout:swiperefreshlayout:1.1.0'
+    implementation 'androidx.lifecycle:lifecycle-viewmodel-ktx:2.6.2'
+    implementation 'androidx.lifecycle:lifecycle-runtime-ktx:2.6.2'
+    implementation 'androidx.fragment:fragment-ktx:1.6.2'
+    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3'
+
+    implementation 'com.squareup.okhttp3:okhttp:4.12.0'
+}

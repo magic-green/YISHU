@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 分享长图用的临时文件目录（2026-11-28） -->
+<paths>
+    <cache-path
+        name="memoir_share"
+        path="share/" />
+</paths>

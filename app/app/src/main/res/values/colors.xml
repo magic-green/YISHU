@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 2026-11-27 视觉改版：米黄羊皮纸 · 深褐墨字 · 琥珀铜金
+         保留全部旧色名，Kotlin / 布局不用改引用即可整体换肤。
+         色阶关系：bg_page(底) < bg_tint(容器) < bg_card(卡片)，文字由深到浅。 -->
+    <color name="warm_primary">#775220</color>
+    <color name="warm_primary_dark">#6E4A1E</color>
+    <color name="warm_accent">#775220</color>
+    <color name="warm_red">#9C3D38</color>
+    <color name="warm_red_dark">#8C3733</color>
+    <color name="record_busy">#775220</color>
+
+    <color name="bg_page">#EDE0C4</color>
+    <color name="bg_card">#F8F0DB</color>
+    <color name="bg_tint">#F2E6CB</color>
+
+    <color name="text_primary">#3B2E1B</color>
+    <color name="text_secondary">#6E5B3E</color>
+    <color name="text_hint">#6D5736</color>
+    <color name="text_on_primary">#FFF8E8</color>
+
+    <!-- 结构树「节」的标题色（2026-11-30）。浅色底上琥珀 #9A6B2F 只有 3.55:1，
+         14sp 粗体压米黄底偏淡；这一档专门给节标题用，压页底 6.03:1。 -->
+    <color name="warm_section">#6E4A1E</color>
+
+    <color name="divider">#D6C29A</color>
+    <!-- 卡片边界（2026-12-06）：bg_card 与 bg_parchment 渐变几乎是同一个颜色，
+         不给描边时几个板块糊成一整片，看不出「从哪到哪是一块」。
+         与鸿蒙 Theme.ets 的 CARD_STROKE / SECTION_RULE 一一对应。 -->
+    <color name="card_stroke">#E6D6B2</color>
+    <color name="section_rule">#DCC9A2</color>
+    <color name="success">#37664C</color>
+    <color name="warning">#775220</color>
+
+    <color name="graph_node">#775220</color>
+    <color name="graph_node_dim">#6D5736</color>
+    <color name="graph_edge">#66775220</color>
+
+    <!-- 图谱：人生阶段配色（米黄底上依旧分得清） -->
+    <color name="chapter_1">#775220</color>
+    <color name="chapter_2">#3F7A63</color>
+    <color name="chapter_3">#5A6BA8</color>
+    <color name="chapter_4">#B8873F</color>
+    <color name="chapter_5">#8B5A9E</color>
+    <color name="chapter_6">#6B8C3A</color>
+    <color name="graph_ego">#775220</color>
+
+    <!-- 2026-11-28 阅读页「选中段落」的高亮底色（暖色半透明，不盖住字） -->
+    <color name="para_selected">#33A6703C</color>
+</resources>

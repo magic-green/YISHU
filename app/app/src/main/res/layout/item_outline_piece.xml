@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="@drawable/bg_tint_card14"
+    android:layout_marginBottom="8dp"
+    android:padding="12dp">
+
+    <TextView
+        android:id="@+id/tvPieceTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="第 1 篇"
+        android:textSize="15sp"
+        android:textColor="@color/text_primary" />
+
+    <TextView
+        android:id="@+id/tvPieceMeta"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:text="8 件事 · 约 3200 字"
+        android:textSize="12sp"
+        android:textColor="@color/text_hint" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginTop="8dp">
+
+        <TextView
+            android:id="@+id/btnPieceUp"
+            android:layout_width="0dp"
+            android:layout_height="34dp"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="↑ 上移"
+            android:textSize="13sp"
+            android:textColor="@color/text_on_primary"
+            android:background="@drawable/bg_tab_active" />
+
+        <TextView
+            android:id="@+id/btnPieceDown"
+            android:layout_width="0dp"
+            android:layout_height="34dp"
+            android:layout_weight="1"
+            android:layout_marginStart="6dp"
+            android:gravity="center"
+            android:text="↓ 下移"
+            android:textSize="13sp"
+            android:textColor="@color/text_on_primary"
+            android:background="@drawable/bg_tab_active" />
+
+        <TextView
+            android:id="@+id/btnPieceMove"
+            android:layout_width="0dp"
+            android:layout_height="34dp"
+            android:layout_weight="1"
+            android:layout_marginStart="6dp"
+            android:gravity="center"
+            android:text="⇄ 换章"
+            android:textSize="13sp"
+            android:textColor="@color/text_on_primary"
+            android:background="@drawable/bg_tab_active" />
+
+        <TextView
+            android:id="@+id/btnPieceEdit"
+            android:layout_width="0dp"
+            android:layout_height="34dp"
+            android:layout_weight="1"
+            android:layout_marginStart="6dp"
+            android:gravity="center"
+            android:text="✎ 改名"
+            android:textSize="13sp"
+            android:textColor="@color/text_on_primary"
+            android:background="@drawable/bg_tab_active" />
+    </LinearLayout>
+
+</LinearLayout>

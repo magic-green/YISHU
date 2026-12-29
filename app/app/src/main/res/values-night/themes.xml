@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 深色主题。同名 style 在 -night 会**整体替换** values/themes.xml 里的定义，
+         所以这里必须写全（不能只写差异项）。颜色都引用 @color，随 -night 自动换。 -->
+
+    <style name="Theme.Memoir" parent="Theme.MaterialComponents.NoActionBar">
+        <item name="colorPrimary">@color/warm_primary</item>
+        <item name="colorPrimaryVariant">@color/warm_primary_dark</item>
+        <item name="colorOnPrimary">@color/text_on_primary</item>
+        <item name="colorSecondary">@color/warm_accent</item>
+        <item name="colorOnSecondary">@color/text_on_primary</item>
+        <!-- Material 组件的面/底/字：不设这些，EditText/PopupMenu 会顶着默认亮色 -->
+        <item name="colorSurface">@color/bg_card</item>
+        <item name="colorOnSurface">@color/text_primary</item>
+        <!-- 注意：Material 没有 colorBackground/colorOnBackground 属性，
+             只有 android:colorBackground。写错会资源链接失败。 -->
+        <item name="colorError">@color/warm_red</item>
+
+        <!-- 🔴 colorBackground 只接受颜色；渐变纸张只能给 windowBackground -->
+        <item name="android:colorBackground">@color/bg_page</item>
+        <item name="android:windowBackground">@drawable/bg_parchment</item>
+        <item name="android:statusBarColor">@color/bg_page</item>
+        <!-- 深色底必须关掉「浅色状态栏」：否则系统把图标画成黑的，看不见 -->
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:navigationBarColor">@color/bg_page</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="android:textColorPrimary">@color/text_primary</item>
+        <item name="android:textColorSecondary">@color/text_secondary</item>
+        <item name="android:textColorHint">@color/text_hint</item>
+        <item name="materialAlertDialogTheme">@style/Theme.Memoir.Dialog</item>
+        <!-- 原生 AlertDialog 也走深色卡，否则系统给白底 + 我们的浅色字 = 白底白字 -->
+        <item name="alertDialogTheme">@style/Theme.Memoir.AlertDialog</item>
+        <item name="android:forceDarkAllowed">false</item>
+    </style>
+
+    <!-- 原生 AlertDialog 专用：深色卡 + 米白字 -->
+    <style name="Theme.Memoir.AlertDialog" parent="Theme.MaterialComponents.Dialog.Alert">
+        <item name="colorPrimary">@color/warm_primary</item>
+        <item name="colorSurface">@color/bg_card</item>
+        <item name="colorOnSurface">@color/text_primary</item>
+        <item name="android:textColorPrimary">@color/text_primary</item>
+        <item name="android:textColorSecondary">@color/text_secondary</item>
+        <item name="android:forceDarkAllowed">false</item>
+    </style>
+
+    <style name="Theme.Memoir.Dialog" parent="ThemeOverlay.MaterialComponents.MaterialAlertDialog">
+        <item name="colorPrimary">@color/warm_primary</item>
+        <item name="colorSurface">@color/bg_card</item>
+        <item name="colorOnSurface">@color/text_primary</item>
+        <item name="android:colorBackground">@color/bg_card</item>
+        <item name="android:textColorPrimary">@color/text_primary</item>
+        <item name="android:textColorSecondary">@color/text_secondary</item>
+    </style>
+
+    <!-- 设置页 / 人物详情：需要 ActionBar 才有返回箭头 -->
+    <style name="Theme.Memoir.WithActionBar" parent="Theme.MaterialComponents">
+        <item name="colorPrimary">@color/bg_card</item>
+        <item name="colorPrimaryVariant">@color/bg_page</item>
+        <item name="colorOnPrimary">@color/text_primary</item>
+        <item name="colorSecondary">@color/warm_accent</item>
+        <item name="colorSurface">@color/bg_card</item>
+        <item name="colorOnSurface">@color/text_primary</item>
+        <item name="android:colorBackground">@color/bg_page</item>
+        <item name="android:windowBackground">@drawable/bg_parchment</item>
+        <item name="android:statusBarColor">@color/bg_page</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:navigationBarColor">@color/bg_page</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="android:textColorPrimary">@color/text_primary</item>
+        <item name="android:textColorSecondary">@color/text_secondary</item>
+        <item name="android:textColorHint">@color/text_hint</item>
+        <item name="alertDialogTheme">@style/Theme.Memoir.AlertDialog</item>
+        <item name="android:forceDarkAllowed">false</item>
+    </style>
+</resources>

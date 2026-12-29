@@ -1,0 +1,24 @@
+# Web 框架
+fastapi>=0.110
+uvicorn[standard]>=0.29
+python-multipart>=0.0.9
+
+# 数据校验与数据库
+pydantic>=2.6
+pydantic-settings>=2.2
+SQLAlchemy>=2.0
+aiosqlite>=0.20
+
+# 认证 / HTTP
+python-jose[cryptography]>=3.3
+httpx>=0.27
+zhconv>=1.4
+
+# 文本分析 / 图谱
+numpy>=1.26
+scipy>=1.12
+scikit-learn>=1.4
+
+# 排版与 PDF 处理
+typst>=0.11
+PyMuPDF>=1.24

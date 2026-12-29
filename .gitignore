@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.env.*
+
+# 运行数据与产物
+data/*
+!data/.gitkeep
+*.log
+*.db
+*.db-wal
+*.db-shm
+web/published/
+
+# IDE / 系统
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Android
+app/.gradle/
+app/local.properties
+app/app/build/
+app/app/release/
+app/build/
+*.apk
+*.aab
+*.jks
+*.keystore
+
+# HarmonyOS
+app/ohos/.hvigor/
+app/ohos/build/
+app/ohos/entry/build/
+app/ohos/oh_modules/
+app/ohos/entry/oh_modules/
+app/ohos/local.properties
+*.hap

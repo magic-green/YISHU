@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/nav_record"
+        android:icon="@drawable/ic_nav_record2"
+        android:title="@string/tab_record" />
+    <item
+        android:id="@+id/nav_memory"
+        android:icon="@drawable/ic_nav_graph2"
+        android:title="@string/tab_memory" />
+    <item
+        android:id="@+id/nav_doc"
+        android:icon="@drawable/ic_nav_doc2"
+        android:title="@string/tab_doc" />
+</menu>

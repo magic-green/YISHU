@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_parchment">
+
+    <FrameLayout
+        android:id="@+id/fragmentHost"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:paddingBottom="14dp" />
+
+    <!-- 🔴 右上角常驻设置齿轮（2026-11-27）：三页都能随时打开本页设置面板 -->
+    <!-- marginTop 14 = 记录页内容 paddingTop 14：齿轮中心和「忆」头像圆心同高。
+         早先写 10，比头像高 4dp，一眼就是「一高一低」（2026-12-06 owner 反馈）。 -->
+    <TextView
+        android:id="@+id/btnPageSettings"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_gravity="top|end"
+        android:layout_marginTop="10dp"
+        android:layout_marginEnd="10dp"
+        android:background="@drawable/bg_gear"
+        android:clickable="true"
+        android:focusable="true"
+        android:gravity="center"
+        android:text="⚙"
+        android:textColor="@color/text_on_primary"
+        android:textSize="20sp"
+        android:contentDescription="本页设置" />
+
+    <!-- 胶囊式底部导航：悬浮、深色、铜金选中态 -->
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:id="@+id/bottomNav"
+        android:layout_width="match_parent"
+        android:layout_height="62dp"
+        android:layout_gravity="bottom"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginBottom="16dp"
+        android:background="@drawable/bg_nav_pill"
+        app:elevation="0dp"
+        app:itemIconSize="24dp"
+        app:itemIconTint="@color/nav_item_color"
+        app:itemTextColor="@color/nav_item_color"
+        app:itemTextAppearanceActive="@style/Text.Nav.Active"
+        app:itemTextAppearanceInactive="@style/Text.Nav.Inactive"
+        app:labelVisibilityMode="labeled"
+        app:menu="@menu/bottom_nav" />
+
+</FrameLayout>

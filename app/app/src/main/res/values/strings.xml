@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">忆述 Yishu</string>
+
+    <!-- ══ 设计稿 01 记录首页 ══ -->
+    <string name="record_greeting_prefix">晚上好，</string>
+    <string name="record_greeting">今天，想说点什么？</string>
+    <string name="record_subtitle">说出来，或者写下来，都留得住</string>
+    <!-- 接续上次：口述连续性引导 -->
+    <string name="continuation_title">上次讲到这儿了</string>
+    <string name="record_hint_tap">轻点下方按钮开始</string>
+    <string name="record_recent">最近讲过的事</string>
+    <string name="record_view_all">查看全部 ›</string>
+    <string name="record_history">电脑上的录音</string>
+    <string name="record_stats_empty">还没有记录，从一段录音开始吧</string>
+    <string name="record_offline_hint">本地录音模式 · 录音先存手机，登录账号后自动上传</string>
+    <string name="record_local_title">本机录音</string>
+    <string name="record_local_empty">还没有录音，点上面的按钮说一段吧</string>
+    <string name="record_stat_title">这些天说了多少</string>
+
+    <!-- ══ 设计稿 02 记忆图谱 ══ -->
+    <string name="graph_title">记忆</string>
+    <string name="graph_subtitle">你的一生，和那些反复出现的人</string>
+    <string name="graph_subtitle_events">您讲过的每一件事，最近讲的排在最前面；还没确认的可以逐条看</string>
+    <string name="graph_tab_events">事件</string>
+    <string name="graph_tab_people">人物关系</string>
+    <string name="graph_unit_event">件事</string>
+    <string name="graph_unit_people">个人</string>
+    <string name="graph_unit_years">年代</string>
+    <string name="graph_legend">● 童年   ● 工作   ● 成家   ● 晚年    双指缩放 · 点击查看</string>
+    <string name="graph_center">我</string>
+
+    <!-- ══ 设计稿 03 我的人生书稿 ══ -->
+    <string name="doc_title">回忆录</string>
+    <string name="doc_subtitle">家里人在电脑上写好，您在这里随时读</string>
+    <string name="doc_style_badge">✦  你的文笔画像</string>
+    <string name="doc_chapters">已生成的章节</string>
+    <string name="doc_more_in_pc">新的一版由家里人在电脑上生成，生成后这里会自动同步</string>
+
+    <!-- ══ 设计稿 04 设置 ══ -->
+    <string name="settings_title">设置</string>
+    <string name="settings_back">‹  返回</string>
+    <string name="settings_conn_ok">服务已连接  ·  上传正常</string>
+    <string name="settings_group_link">连接设置</string>
+    <string name="settings_group_upload">录音与上传</string>
+    <string name="settings_auto_upload">录完自动上传</string>
+    <string name="settings_wifi_only">仅在 WiFi 下上传</string>
+    <string name="settings_base_url">服务器地址</string>
+    <string name="settings_pair_id">归属编号 (pair_id)</string>
+    <string name="settings_token">上传凭证</string>
+    <string name="settings_pair_short">归属</string>
+    <string name="settings_test">测试连接</string>
+    <string name="settings_save">保存设置</string>
+    <string name="settings_saved">已保存</string>
+    <string name="settings_test_ok">连接正常：%1$s，已积累 %2$d 段素材</string>
+    <string name="settings_test_fail">连接失败：%1$s</string>
+    <string name="settings_hint">只有家里人需要改这里</string>
+    <string name="settings_auto_filled">登录后自动填入</string>
+    <string name="settings_profile_name">当前账号</string>
+    <string name="settings_profile_sub">当前登录账号</string>
+    <string name="settings_version">忆述 YISHU v%1$s · 多账号</string>
+
+    <!-- 底部胶囊导航（2026-11-28 定名）：记录 / 记忆 / 回忆录。
+         记忆 = 所有事件的主入口（图谱只是次视图）；回忆录 = 纯生成文学回忆录。 -->
+    <string name="tab_record">采访</string>
+    <string name="tab_memory">记忆</string>
+    <string name="tab_doc">回忆录</string>
+    <string name="person_detail_title">人物</string>
+    <string name="memory_view_all_title">全部回忆</string>
+
+    <!-- 记录页运行态 -->
+    <string name="record_hint_idle">按一下，慢慢说</string>
+    <string name="record_hint_recording">正在听您说…</string>
+    <string name="record_action_start">采访引导</string>
+    <string name="record_action_stop">结束录音</string>
+    <string name="record_stat_fmt">已记录 %1$d 段 · %2$s</string>
+    <string name="record_pending_fmt">有 %1$d 段还没传到电脑，点这里重试</string>
+    <string name="record_too_short">太短了，没听清，再来一次</string>
+    <string name="record_uploading">正在传到电脑…</string>
+    <string name="record_uploaded">收到了，已经存好</string>
+    <string name="record_upload_failed">没传上去，已存手机里，回头再试</string>
+    <string name="record_permission_denied">需要麦克风权限才能听您说话</string>
+    <string name="record_storage_low">手机空间不够了</string>
+    <!-- 2026-11-30：取消 30 分钟上限，record_limit_reached 已删除 -->
+    <string name="record_auto_stopped">听着没声了，我先收着这段</string>
+
+    <!-- 回忆页（时间线 / 人物 / 关系）-->
+    <string name="memory_tab_timeline">时间线</string>
+    <string name="memory_tab_people">人物</string>
+    <string name="memory_tab_graph">图谱</string>
+    <string name="memory_empty_timeline">还没有记住的事，先去「记录」说一段吧</string>
+    <string name="memory_empty_people">还没有记录到的人</string>
+    <string name="memory_empty_graph">还没有足够的人物关系，多说说以前的人吧</string>
+    <string name="memory_year_unknown">记不清年份</string>
+    <string name="memory_stat_fmt">%1$d 段回忆 · %2$d 件事 · %3$d 个人</string>
+    <string name="memory_loading">正在翻记忆…</string>
+    <string name="memory_load_failed">没能连上，检查一下设置里的地址</string>
+    <string name="memory_original_quote">原话</string>
+
+    <!-- 断网时看手机本地那一份 -->
+    <string name="offline_cache_fmt">本机留存 · %1$s（正在联网更新…）</string>
+    <string name="offline_only_fmt">离线 · 这是本机 %1$s 存的那一份，联网后自动更新</string>
+    <string name="offline_none">断网了。这份内容还没存到手机上，联网打开一次就会自动存下来</string>
+    <string name="offline_suffix">（本机留存）</string>
+
+    <!-- 文档旧标识（兼容代码）-->
+    <string name="doc_hint_loading">正在翻…</string>
+    <string name="doc_hint_empty">家里人在电脑上生成后，会出现在这里</string>
+    <string name="doc_empty">还没有回忆录。\n等家里人在电脑上整理生成后，这一版会出现在这里，手机随时能读。</string>
+
+    <!-- 版本留存 / 本地保存 -->
+    <string name="doc_scope_latest">最新</string>
+    <string name="doc_scope_history">历史</string>
+    <string name="doc_scope_all">全部</string>
+    <string name="doc_save">存到手机</string>
+    <string name="doc_refresh">↻ 刷新</string>
+    <string name="doc_refreshing">正在问电脑要最新的…</string>
+    <string name="doc_refreshed">已是最新</string>
+    <string name="doc_saved">已存到 下载/回忆录</string>
+    <string name="graph_history">历史版本</string>
+    <string name="graph_save">存到手机</string>
+    <string name="graph_current">当前图谱</string>
+    <string name="graph_saved">已存到 下载/回忆录</string>
+
+    <!-- 账号：登录 / 注册 -->
+    <string name="login_title">忆述 Yishu</string>
+    <string name="login_subtitle">口述回忆录 · Spoken Memoirs</string>
+    <string name="login_slogan">把一生，说出来。\nYour life, spoken.</string>
+    <string name="login_username">用户名</string>
+    <string name="login_password">密码</string>
+    <string name="login_server">服务器地址</string>
+    <string name="login_server_toggle">服务器地址（一般不用改）▾</string>
+    <string name="login_server_toggle_open">服务器地址（点这里收起）▴</string>
+    <string name="privacy_title">使用前请了解</string>
+    <string name="privacy_message">忆述会录下您讲述的回忆，并把录音和文字保存在您的手机和家里的电脑上，只用来帮您整理自己的回忆录。\n\n谁能看到：只有您本人、帮您维护电脑的家人和管理员。\n\n怎么删除：在「本机录音」里可以随时删掉某一段；想删除全部数据，请联系管理员。\n\n点「我已知晓」后开始使用。</string>
+    <string name="privacy_ok">我已知晓</string>
+    <string name="login_action">登录</string>
+    <string name="login_register">注册新账号</string>
+    <string name="login_hint">用自己的账号登录，回忆只属于你</string>
+    <string name="login_empty_user">请填用户名</string>
+    <string name="login_empty_password">请填密码</string>
+    <string name="login_empty_server">请填服务器地址</string>
+    <string name="login_busy">正在连接…</string>
+    <string name="settings_logout">退出登录，换账号</string>
+    <string name="settings_login">登录 / 注册账号</string>
+    <string name="settings_profile_guest">未登录</string>
+    <string name="settings_profile_guest_sub">仅本地录音；登录后才能上传和查看回忆</string>
+    <string name="settings_logged_in_sub">已登录，录音会自动上传</string>
+    <string name="settings_logout_confirm">退出后需要用另一个账号重新登录，确定吗？</string>
+    <string name="settings_logout_cancel">取消</string>
+    <string name="settings_logout_ok">退出</string>
+    <string name="settings_export_log">查看 / 导出运行日志</string>
+</resources>

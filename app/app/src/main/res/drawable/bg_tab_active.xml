@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 7 天 / 30 天切换里的选中态：暖铜金实心胶囊，深底上对比够强 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@color/warm_primary" />
+    <corners android:radius="12dp" />
+</shape>

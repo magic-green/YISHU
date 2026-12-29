@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <style name="Theme.Memoir" parent="Theme.MaterialComponents.NoActionBar">
+        <item name="colorPrimary">@color/warm_primary</item>
+        <item name="colorPrimaryDark">@color/bg_page</item>
+        <item name="colorAccent">@color/warm_accent</item>
+        <!-- 🔴 colorBackground 只接受颜色，不能塞渐变 drawable（v1.1.3 一装就闪退的根因） -->
+        <item name="android:colorBackground">@color/bg_page</item>
+        <!-- 窗口底色用渐变纸张，视觉不变 -->
+        <item name="android:windowBackground">@drawable/bg_parchment</item>
+        <item name="android:statusBarColor">@color/bg_page</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:textColorPrimary">@color/text_primary</item>
+        <item name="android:textColorSecondary">@color/text_secondary</item>
+        <item name="android:textColorHint">@color/text_hint</item>
+        <item name="materialAlertDialogTheme">@style/Theme.Memoir.Dialog</item>
+        <!-- 🔴 项目里大量用 android.app.AlertDialog（原生），不吃 materialAlertDialogTheme。
+             不显式给 alertDialogTheme，系统会按自己的深/浅色出黑底或白底，
+             和我们羊皮纸文字色打架 —— 这就是「黑底黑字/白底白字看不清」的根因。 -->
+        <item name="alertDialogTheme">@style/Theme.Memoir.AlertDialog</item>
+        <!-- 自己的配色说了算，别让系统强制反色再叠一层 -->
+        <item name="android:forceDarkAllowed">false</item>
+    </style>
+
+    <!-- 原生 AlertDialog 专用：亮色羊皮纸卡 -->
+    <style name="Theme.Memoir.AlertDialog" parent="Theme.MaterialComponents.Light.Dialog.Alert">
+        <item name="colorPrimary">@color/warm_primary</item>
+        <item name="colorSurface">@color/bg_card</item>
+        <item name="colorOnSurface">@color/text_primary</item>
+        <item name="android:textColorPrimary">@color/text_primary</item>
+        <item name="android:textColorSecondary">@color/text_secondary</item>
+        <item name="android:forceDarkAllowed">false</item>
+    </style>
+
+    <style name="Theme.Memoir.Dialog" parent="ThemeOverlay.MaterialComponents.MaterialAlertDialog">
+        <item name="colorPrimary">@color/warm_primary</item>
+        <item name="android:colorBackground">@color/bg_card</item>
+        <item name="android:textColorPrimary">@color/text_primary</item>
+    </style>
+
+    <!-- 设置页 / 人物详情：需要 ActionBar 才有返回箭头 -->
+    <style name="Theme.Memoir.WithActionBar" parent="Theme.MaterialComponents">
+        <item name="colorPrimary">@color/bg_card</item>
+        <item name="colorPrimaryDark">@color/bg_page</item>
+        <item name="colorAccent">@color/warm_accent</item>
+        <item name="android:colorBackground">@color/bg_page</item>
+        <item name="android:windowBackground">@drawable/bg_parchment</item>
+        <item name="android:statusBarColor">@color/bg_page</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:textColorPrimary">@color/text_primary</item>
+        <item name="android:textColorSecondary">@color/text_secondary</item>
+        <item name="android:textColorHint">@color/text_hint</item>
+        <item name="alertDialogTheme">@style/Theme.Memoir.AlertDialog</item>
+        <item name="android:forceDarkAllowed">false</item>
+    </style>
+
+    <!-- 老人可读性：正文比默认大两档 -->
+    <style name="Text.Title" parent="TextAppearance.MaterialComponents.Headline5">
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textSize">26sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="Text.Body" parent="TextAppearance.MaterialComponents.Body1">
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textSize">17sp</item>
+        <item name="android:lineSpacingMultiplier">1.45</item>
+    </style>
+
+    <style name="Text.Body.Large" parent="Text.Body">
+        <item name="android:textSize">19sp</item>
+    </style>
+
+    <style name="Text.Caption" parent="TextAppearance.MaterialComponents.Caption">
+        <item name="android:textColor">@color/text_secondary</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+
+    <style name="Text.Meta" parent="Text.Caption">
+        <item name="android:textColor">@color/text_hint</item>
+        <item name="android:textSize">13sp</item>
+    </style>
+
+    <style name="Text.Quote" parent="Text.Body">
+        <item name="android:textColor">@color/warm_accent</item>
+        <item name="android:textStyle">italic</item>
+        <item name="android:textSize">16sp</item>
+    </style>
+
+    <!-- 卡片：深色面上靠描边+极轻阴影建立层次 -->
+    <style name="Card.Memoir" parent="Widget.MaterialComponents.CardView">
+        <item name="cardBackgroundColor">@color/bg_card</item>
+        <item name="cardCornerRadius">18dp</item>
+        <item name="cardElevation">0dp</item>
+        <item name="strokeColor">@color/divider</item>
+        <item name="strokeWidth">1dp</item>
+    </style>
+
+    <!-- 录音按钮：铜金胶囊，不再是大红圆 -->
+    <style name="Button.Record" parent="Widget.MaterialComponents.Button">
+        <item name="android:textSize">17sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">0.02</item>
+        <item name="cornerRadius">90dp</item>
+        <item name="backgroundTint">@color/warm_primary</item>
+        <item name="android:textColor">@color/text_on_primary</item>
+        <item name="android:minHeight">52dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+    </style>
+
+    <!-- 胶囊导航文字 -->
+    <style name="Text.Nav" parent="TextAppearance.MaterialComponents.Caption">
+        <item name="android:textSize">12sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    <style name="Text.Nav.Active" parent="Text.Nav">
+        <item name="android:textColor">@color/text_on_primary</item>
+    </style>
+    <style name="Text.Nav.Inactive" parent="Text.Nav">
+        <item name="android:textColor">@color/text_hint</item>
+    </style>
+
+    <!-- 时间线年份吸顶头 -->
+    <style name="Text.YearHeader" parent="Text.Title">
+        <item name="android:textSize">19sp</item>
+        <item name="android:textColor">@color/warm_primary</item>
+    </style>
+
+</resources>

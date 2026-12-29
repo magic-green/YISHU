@@ -1,0 +1,4 @@
+# 本地语音识别（可选）
+# 安装后可在没有云端 ASR 的情况下使用本地 Whisper 转写。
+faster-whisper>=1.0
+# openai-whisper>=20231117

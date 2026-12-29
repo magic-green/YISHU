@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 羊皮纸材质：径向渐变，中间亮、四周略暗泛旧，模拟纸张边缘氧化。
+     2026-11-27 全局页面底。纯色用 @color/bg_page，需要材质感用它。 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <gradient
+        android:type="radial"
+        android:gradientRadius="150%"
+        android:centerX="0.5"
+        android:centerY="0.38"
+        android:startColor="#F6EDD6"
+        android:centerColor="#EDE0C4"
+        android:endColor="#E2D0A8" />
+</shape>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  录音状态圈的内点（2026-12-06）。
+
+  为什么不用「◉」字符：字符有字形基线，26sp 的 ◉ 在 64dp 圆里视觉重心偏上偏右，
+  跟外圈看着就是不同心（owner：「左边两个同心圆似乎都不够同心」）。
+  改成实心圆 View 之后，和外圈都在 FrameLayout 里 layout_gravity=center，
+  几何上必然同心，也和鸿蒙端 Circle 的画法对齐。
+-->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="oval">
+    <solid android:color="@color/warm_primary" />
+</shape>

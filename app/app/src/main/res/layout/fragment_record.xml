@@ -1,0 +1,969 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  记录页 · 布局与操作顺序（2026-11-21 重排）
+
+  顺序逻辑＝「老人此刻最关心什么」：
+    ① 现在想说话 → 录音卡（按钮固定在第一行，按下后反馈只往下长，按钮不跳位）
+    ② 刚才说的传上去了吗 → 本机录音列表（每段的待传/已传/失败一眼可见）
+    ③ 系统给我整理成什么了 → 最近记录
+    ④ 我坚持了多久 → 7 天 / 30 天统计
+  上一版把「本机录音」放在最后，老人录完要往下翻才知道传没传上去，
+  这是本轮最关键的一处修正。
+
+  另一个原则：录音中的计时/提示排在按钮下面而不是上面，
+  否则一按录音整个卡变高、按钮往下跳，手指得重新找位置。
+-->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    android:overScrollMode="never"
+    android:scrollbars="none"
+    android:background="@drawable/bg_parchment">
+
+<LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingStart="20dp"
+    android:paddingEnd="20dp"
+    android:paddingTop="14dp"
+    android:paddingBottom="96dp">
+
+    <!-- ① 顶部问候行：问候语 + 头像（点头像进设置） -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingEnd="52dp">
+
+        <TextView
+            android:id="@+id/tvGreeting"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:textSize="15sp"
+            android:textColor="@color/text_secondary"
+            tools:text="晚上好，你" />
+
+        <TextView
+            android:id="@+id/tvAvatar"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="@drawable/bg_avatar_ring"
+            android:gravity="center"
+            android:text="述"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:textColor="@color/warm_primary"
+            android:contentDescription="@string/settings_profile_sub"
+            tools:text="忆" />
+
+        <!-- 设置入口保留（连点标题 7 次也可进设置）；视觉上不占位置 -->
+        <TextView
+            android:id="@+id/btnSettings"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:visibility="gone"
+            android:text="⚙" />
+    </LinearLayout>
+
+    <!-- 主标题 -->
+    <TextView
+        android:id="@+id/tvTitle"
+        style="@style/Text.Title"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:textSize="26sp"
+        android:text="采访" />
+
+    <TextView
+        android:id="@+id/tvSubtitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:textSize="14sp"
+        android:textColor="@color/text_secondary"
+        android:text="忆述 · 传记记者陪着您，把往事慢慢讲出来" />
+
+    <!-- ② 录音卡：一行搞定「状态圈 + 大按钮」，按钮位置固定 -->
+    <LinearLayout
+        android:id="@+id/cardRecord"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:layout_marginTop="14dp"
+        android:padding="14dp"
+        android:background="@drawable/bg_card20">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <!-- 状态圈：静置显示实心点，录音时显示计时；外圈随音量呼吸。
+                 🔴 尺寸 56dp = 右侧按钮高度：早先是 64dp，「一个高一个矮」怎么都对不齐
+                    （2026-12-06 owner 反馈）。内点用 View + 圆形 drawable 画，
+                    不用「◉」字符 —— 字符基线会让两个圆看着不同心。 -->
+            <FrameLayout
+                android:layout_width="56dp"
+                android:layout_height="56dp">
+
+                <View
+                    android:id="@+id/pulseRing"
+                    android:layout_width="56dp"
+                    android:layout_height="56dp"
+                    android:layout_gravity="center"
+                    android:background="@drawable/bg_pulse_ring"
+                    android:visibility="invisible" />
+
+                <View
+                    android:layout_width="56dp"
+                    android:layout_height="56dp"
+                    android:layout_gravity="center"
+                    android:background="@drawable/bg_record_ring" />
+
+                <!-- id 保持 tvRingGlyph：代码里只控制 visibility，换成 View 不用改 Kotlin -->
+                <View
+                    android:id="@+id/tvRingGlyph"
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:layout_gravity="center"
+                    android:background="@drawable/bg_record_dot" />
+
+                <TextView
+                    android:id="@+id/tvTimer"
+                    android:layout_width="56dp"
+                    android:layout_height="56dp"
+                    android:layout_gravity="center"
+                    android:gravity="center"
+                    android:textSize="13sp"
+                    android:textStyle="bold"
+                    android:fontFamily="monospace"
+                    android:textColor="@color/warm_accent"
+                    android:visibility="gone"
+                    tools:text="01:23" />
+            </FrameLayout>
+
+            <!-- 主按钮：采访引导 / 结束录音（录音中主按钮变成结束） -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnRecord"
+                style="@style/Button.Record"
+                android:layout_width="0dp"
+                android:layout_height="56dp"
+                android:layout_weight="1"
+                android:layout_marginStart="12dp"
+                android:text="采访引导"
+                app:cornerRadius="24dp" />
+
+            <!-- 小号手动按钮：直接录 / 录音中暂停/继续 -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnManual"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:layout_width="wrap_content"
+                android:layout_height="48dp"
+                android:layout_marginStart="8dp"
+                android:minWidth="48dp"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:text="直接录"
+                android:textSize="13sp"
+                android:textColor="@color/warm_primary"
+                app:cornerRadius="24dp"
+                app:strokeColor="@color/divider" />
+        </LinearLayout>
+
+        <!-- 录音中才有：说话/静音提示 -->
+        <TextView
+            android:id="@+id/tvVad"
+            style="@style/Text.Caption"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:gravity="center"
+            android:visibility="gone"
+            tools:text="正在听您说…" />
+
+        <!-- 录音中才有：示波器波形（向下长，不影响按钮位置） -->
+        <com.yishu.memoir.record.WaveformView
+            android:id="@+id/waveform"
+            android:layout_width="match_parent"
+            android:layout_height="44dp"
+            android:layout_marginTop="4dp"
+            android:visibility="gone" />
+
+        <!-- 上传中/出错才有 -->
+        <TextView
+            android:id="@+id/tvStatus"
+            style="@style/Text.Caption"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:gravity="center"
+            android:visibility="gone"
+            android:text="@string/record_hint_idle" />
+    </LinearLayout>
+
+
+    <!-- ★ 采访引导卡（2026-12-17）：页面重心 = 采访对话交互 -->
+    <LinearLayout
+        android:id="@+id/cardInterview"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:orientation="vertical"
+        android:padding="14dp"
+        android:background="@drawable/bg_card20">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <TextView
+                android:id="@+id/tvInterviewTitle"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="采访引导"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                android:textColor="@color/warm_primary" />
+
+            <TextView
+                android:id="@+id/btnMute"
+                android:layout_width="wrap_content"
+                android:layout_height="48dp"
+                android:gravity="center"
+                android:minWidth="48dp"
+                android:paddingStart="10dp"
+                android:paddingEnd="6dp"
+                android:text="🔊 有声"
+                android:textSize="13sp"
+                android:textColor="@color/warm_primary" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tvInterviewTopic"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:textColor="@color/text_primary"
+            tools:text="小时候的家" />
+
+        <!-- 双方字幕滚动框（记者播报 + 我的回复） -->
+        <ScrollView
+            android:id="@+id/scrollSubtitles"
+            android:layout_width="match_parent"
+            android:layout_height="230dp"
+            android:layout_marginTop="10dp"
+            android:scrollbars="vertical"
+            android:overScrollMode="never">
+
+            <LinearLayout
+                android:id="@+id/llSubtitles"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <!-- 记者播报框：同步显示文字，语音播放时逐句高亮 -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:orientation="vertical"
+                    android:padding="12dp"
+                    android:background="@drawable/bg_card14">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="忆述记者"
+                            android:textSize="13sp"
+                            android:textStyle="bold"
+                            android:textColor="@color/warm_accent" />
+
+                        <TextView
+                            android:id="@+id/btnReplay"
+                            android:layout_width="wrap_content"
+                            android:layout_height="48dp"
+                            android:gravity="center"
+                            android:minWidth="48dp"
+                            android:paddingStart="8dp"
+                            android:paddingEnd="4dp"
+                            android:text="🔁 再听一遍"
+                            android:textSize="13sp"
+                            android:textColor="@color/warm_primary" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/tvReporterText"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:lineSpacingExtra="4dp"
+                        android:textSize="16sp"
+                        android:textColor="@color/text_primary"
+                        tools:text="张阿姨您好，我是忆述，您的传记记者……" />
+                </LinearLayout>
+
+                <!-- 我的回复框：实时字幕（分段刷新） -->
+                <LinearLayout
+                    android:id="@+id/boxReply"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:orientation="vertical"
+                    android:padding="12dp"
+                    android:background="@drawable/bg_card14"
+                    android:visibility="gone">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="我"
+                        android:textSize="13sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/warm_primary" />
+
+                    <TextView
+                        android:id="@+id/tvReplyText"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:lineSpacingExtra="4dp"
+                        android:textSize="15sp"
+                        android:textColor="@color/text_primary"
+                        tools:text="我小时候住在电厂家属院……" />
+                </LinearLayout>
+            </LinearLayout>
+        </ScrollView>
+
+        <!-- 状态提示（滴声后请开始说 / 正在听您说…） -->
+        <TextView
+            android:id="@+id/tvInterviewStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:gravity="center"
+            android:textSize="14sp"
+            android:textColor="@color/text_secondary"
+            android:visibility="gone"
+            tools:text="滴声后请开始说…" />
+
+        <!-- 备选话题（小字，供参考） -->
+        <TextView
+            android:id="@+id/tvAlternatives"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:lineSpacingExtra="3dp"
+            android:textSize="13sp"
+            android:textColor="@color/text_hint"
+            android:visibility="gone"
+            tools:text="备选话题：爸爸妈妈和家人 · 上学第一天" />
+
+        <!-- 确认是否讲完 -->
+        <LinearLayout
+            android:id="@+id/rowConfirm"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnTopicDone"
+                    android:layout_width="0dp"
+                    android:layout_height="52dp"
+                    android:layout_weight="1"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    android:text="讲完了，下一个"
+                    android:textSize="15sp"
+                    android:backgroundTint="@color/warm_primary"
+                    android:textColor="@color/text_on_primary"
+                    app:cornerRadius="24dp" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnTopicKeep"
+                    style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                    android:layout_width="0dp"
+                    android:layout_height="52dp"
+                    android:layout_weight="1"
+                    android:layout_marginStart="8dp"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    android:text="还没，再补几句"
+                    android:textSize="14sp"
+                    android:textColor="@color/warm_primary"
+                    app:cornerRadius="24dp"
+                    app:strokeColor="@color/divider" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/btnFinishToday"
+                android:layout_width="wrap_content"
+                android:layout_height="48dp"
+                android:layout_gravity="center_horizontal"
+                android:gravity="center"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:text="今天先到这儿"
+                android:textSize="14sp"
+                android:textColor="@color/text_secondary" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- LED 播报中：打断并直接说 / 静音看字后开始说 -->
+    <LinearLayout
+        android:id="@+id/rowInterrupt"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:orientation="horizontal"
+        android:visibility="gone">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnInterrupt"
+            android:layout_width="0dp"
+            android:layout_height="52dp"
+            android:layout_weight="1"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:text="打断并直接说"
+            android:textSize="15sp"
+            android:backgroundTint="@color/warm_accent"
+            android:textColor="@color/text_on_primary"
+            app:cornerRadius="24dp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnStartWhenMuted"
+            android:layout_width="0dp"
+            android:layout_height="52dp"
+            android:layout_weight="1"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:text="看完了，开始说"
+            android:textSize="15sp"
+            android:backgroundTint="@color/warm_primary"
+            android:textColor="@color/text_on_primary"
+            android:visibility="gone"
+            app:cornerRadius="24dp" />
+    </LinearLayout>
+
+    <!-- ①b 接续卡：上次讲到哪 + 没说完的话。没有历史时整卡 GONE，不占位。
+         放在录音按钮「上方」——老人一进来先看到「接着上次讲」，再决定按不按录音。 -->
+    <LinearLayout
+        android:id="@+id/cardContinuation"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:orientation="vertical"
+        android:padding="14dp"
+        android:background="@drawable/bg_card20"
+        android:visibility="gone">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/continuation_title"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            android:textColor="@color/warm_primary" />
+
+        <TextView
+            android:id="@+id/tvContTime"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:textSize="14sp"
+            android:textColor="@color/text_secondary"
+            tools:text="上次 · 11月23日" />
+
+        <TextView
+            android:id="@+id/tvContHint"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:textSize="15sp"
+            android:textColor="@color/text_primary"
+            tools:text="上次您说——接着讲了吗？" />
+
+        <!-- 2026-12-07 owner：「显示到『上次说到』，后面才能接上」——
+             原话尾巴只取末尾一小段，和下面的事件列表并存（事件=讲过哪些事，原话=讲到哪句）。 -->
+        <TextView
+            android:id="@+id/tvContLastWords"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/bg_card20"
+            android:ellipsize="end"
+            android:lineSpacingExtra="3dp"
+            android:maxLines="3"
+            android:padding="10dp"
+            android:textColor="@color/text_secondary"
+            android:textSize="14sp"
+            android:visibility="gone"
+            tools:text="上次说到：…后来大家也就认识到了错误，不再做这种事。" />
+
+        <!-- 🔴 2026-11-30：这里原先是「上次结尾原话」的引用块。 -->
+        <TextView
+            android:id="@+id/tvContEventsTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:text="最近记下的几件事"
+            android:textColor="@color/text_hint"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/tvContEvents"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:lineSpacingExtra="5dp"
+            android:textColor="@color/text_primary"
+            android:textSize="15sp"
+            android:visibility="gone"
+            tools:text="• 童年的好朋友（童年 · 待确认）\n• 小学时喜欢航模（童年）" />
+
+        <!-- 未结束话题：一行一个，前面带 • -->
+        <TextView
+            android:id="@+id/tvContThreads"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:textSize="15sp"
+            android:lineSpacingExtra="4dp"
+            android:textColor="@color/text_primary"
+            android:visibility="gone"
+            tools:text="• 我明天挨个把他们讲一遍。" />
+    </LinearLayout>
+
+    <!-- ③ 快捷行：说不出口时可以打字；有待传时才出现「上传」 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginTop="10dp">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnTypeText"
+            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_weight="1"
+            android:text="✎  打字说一段"
+            android:textSize="14sp"
+            android:textColor="@color/warm_primary"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            app:cornerRadius="24dp"
+            app:strokeColor="@color/divider"
+            app:strokeWidth="1dp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnUploadAll"
+            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_weight="1"
+            android:layout_marginStart="8dp"
+            android:text="↑  全部上传"
+            android:textSize="14sp"
+            android:textColor="@color/warm_primary"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:visibility="gone"
+            tools:visibility="visible"
+            app:cornerRadius="24dp"
+            app:strokeColor="@color/divider"
+            app:strokeWidth="1dp" />
+    </LinearLayout>
+
+    <!-- ④ 本机录音：录完最关心「传没传上去」，所以排在最近记录之前 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:layout_marginTop="18dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/record_local_title"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            android:textColor="@color/text_primary" />
+
+        <TextView
+            android:id="@+id/tvDraftCount"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:textSize="13sp"
+            android:textColor="@color/warm_primary"
+            tools:text="2 段" />
+
+        <Space
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="1" />
+
+        <!-- 折叠收纳：默认只显示 3 行，点这里展开全部 -->
+        <TextView
+            android:id="@+id/btnFoldDrafts"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:minHeight="48dp"
+            android:paddingStart="10dp"
+            android:paddingEnd="4dp"
+            android:text="▾ 展开全部"
+            android:textColor="@color/warm_primary"
+            android:textSize="14sp" />
+    </LinearLayout>
+
+    <!-- 待上传提示条（点我重试） -->
+    <TextView
+        android:id="@+id/cardPending"
+        style="@style/Text.Caption"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:background="@drawable/bg_pending"
+        android:paddingStart="14dp"
+        android:paddingEnd="14dp"
+        android:paddingTop="10dp"
+        android:paddingBottom="10dp"
+        android:gravity="center"
+        android:textColor="@color/warning"
+        android:visibility="gone"
+        tools:text="待上传 2 段（点我重试）" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/draftRecycler"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:nestedScrollingEnabled="false"
+        android:clipToPadding="false" />
+
+    <TextView
+        android:id="@+id/tvDraftEmpty"
+        style="@style/Text.Meta"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:gravity="center"
+        android:text="@string/record_local_empty"
+        android:visibility="gone" />
+
+    <!-- 后台处理进度：那段录音整理成事件了没有 -->
+    <TextView
+        android:id="@+id/tvPipeline"
+        style="@style/Text.Meta"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:visibility="gone"
+        tools:text="昨天那段还在整理（整理成事件 60%）" />
+
+    <!-- 主动更新记忆：手机上的第二个命令（第一个是上传）。
+         电脑收到录音会自动转写+整理；这里只是「现在就对一次」的显式入口。 -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnExtract"
+        style="@style/Widget.MaterialComponents.Button"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:layout_marginTop="8dp"
+        android:insetTop="0dp"
+        android:insetBottom="0dp"
+        android:textSize="15sp"
+        android:visibility="gone"
+        app:cornerRadius="26dp"
+        tools:text="↻ 更新记忆"
+        tools:visibility="visible" />
+
+    <!-- ⑤ 最近讲过的事：与图谱页「事件」是同一份数据，按「最近讲的」倒序。
+         2026-11-26 用户要求：先把最近讲的摆出来，这是这个 APP 的重点。 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="22dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/record_recent"
+            android:textColor="@color/text_primary"
+            android:textSize="15sp"
+            android:textStyle="bold" />
+
+        <Space
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="1" />
+
+        <TextView
+            android:id="@+id/btnFoldRecent"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:minHeight="48dp"
+            android:paddingStart="8dp"
+            android:paddingEnd="4dp"
+            android:text="▾ 展开"
+            android:textColor="@color/warm_primary"
+            android:textSize="14sp" />
+
+        <TextView
+            android:id="@+id/tvViewAll"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:minHeight="48dp"
+            android:paddingStart="8dp"
+            android:paddingEnd="4dp"
+            android:text="@string/record_view_all"
+            android:textColor="@color/warm_primary"
+            android:textSize="14sp" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/llRecentBody"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:visibility="gone">
+
+    <TextView
+        android:id="@+id/tvRecentHint"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:textColor="@color/text_hint"
+        android:textSize="12sp"
+        android:visibility="gone"
+        tools:text="本机留存 · 12 分钟前"
+        tools:visibility="visible" />
+
+    <LinearLayout
+        android:id="@+id/llRecentEvents"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical" />
+
+    <TextView
+        android:id="@+id/tvRecentEmpty"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="还没有整理好的事。录一段，过一会儿这里就会出现您讲的事。"
+        android:lineSpacingMultiplier="1.35"
+        android:textColor="@color/text_hint"
+        android:textSize="14sp"
+        android:visibility="gone" />
+    </LinearLayout>
+
+    <!-- ⑤-b 录音记录：7 天内的，最多 10 段；每段都写清传没传上去、转出多少字 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="22dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/record_history"
+            android:textColor="@color/text_primary"
+            android:textSize="15sp"
+            android:textStyle="bold" />
+
+        <Space
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="1" />
+
+        <TextView
+            android:id="@+id/tvRecRange"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="@color/text_hint"
+            android:textSize="12sp"
+            tools:text="最近 10 段 · 7 天内" />
+
+        <!-- 主动同步入口：录音/转写/整理都在电脑上做，手机只展示成品。
+             平时进页面会自动拉一次，这个按钮是「我就要现在对一次」的手动兜底。 -->
+        <TextView
+            android:id="@+id/btnFoldRec"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:gravity="center"
+            android:minHeight="48dp"
+            android:paddingStart="6dp"
+            android:paddingEnd="4dp"
+            android:text="▾ 展开全部"
+            android:textColor="@color/warm_primary"
+            android:textSize="12sp" />
+
+        <TextView
+            android:id="@+id/tvSyncPc"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="4dp"
+            android:background="?attr/selectableItemBackground"
+            android:gravity="center"
+            android:minHeight="48dp"
+            android:paddingStart="6dp"
+            android:paddingEnd="4dp"
+            android:text="↻ 跟电脑对一次"
+            android:textColor="@color/warm_primary"
+            android:textSize="12sp" />
+    </LinearLayout>
+
+    <!-- 2026-11-28 owner：上传是纯异步的，不需要等，但要能一眼看出「已是最新」 -->
+    <TextView
+        android:id="@+id/tvUpToDate"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:lineSpacingMultiplier="1.35"
+        android:textColor="@color/success"
+        android:textSize="13sp"
+        android:visibility="gone"
+        tools:text="✓ 已是最新：2026-11-28 07:10 那段已经传上去并转写完了"
+        tools:visibility="visible" />
+
+    <LinearLayout
+        android:id="@+id/llRecordings"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical" />
+
+    <TextView
+        android:id="@+id/tvRecEmpty"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="这 7 天还没录过。"
+        android:textColor="@color/text_hint"
+        android:textSize="14sp"
+        android:visibility="gone" />
+
+    <!-- ⑥ 说了多少：7 天 / 30 天统计 -->
+    <LinearLayout
+        android:id="@+id/cardStats"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:layout_marginTop="18dp"
+        android:padding="14dp"
+        android:background="@drawable/bg_card14">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/record_stat_title"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:textColor="@color/text_primary" />
+
+            <Space
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_weight="1" />
+
+            <TextView
+                android:id="@+id/tabRec7"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:minHeight="48dp"
+                android:paddingStart="14dp"
+                android:paddingEnd="14dp"
+                android:text="7 天"
+                android:textSize="13sp"
+                android:textColor="@color/text_on_primary"
+                android:background="@drawable/bg_tab_active"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tabRec30"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                android:gravity="center"
+                android:minHeight="48dp"
+                android:paddingStart="14dp"
+                android:paddingEnd="14dp"
+                android:text="30 天"
+                android:textSize="13sp"
+                android:textColor="@color/text_secondary" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/recStatSummary"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:textSize="14sp"
+            android:textColor="@color/text_secondary"
+            tools:text="这 7 天：说了 5 段 · 一共 21 分钟" />
+
+        <com.yishu.memoir.record.BarChartView
+            android:id="@+id/recChart"
+            android:layout_width="match_parent"
+            android:layout_height="58dp"
+            android:layout_marginTop="8dp" />
+    </LinearLayout>
+
+    <!-- ⑦ 底部：离线提示 / 累计统计 -->
+    <TextView
+        android:id="@+id/tvStats"
+        style="@style/Text.Meta"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:gravity="center"
+        android:text="@string/record_stats_empty" />
+
+</LinearLayout>
+</ScrollView>

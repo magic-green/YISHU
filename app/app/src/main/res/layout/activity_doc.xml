@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 读一章回忆录 —— 只是一个「网页阅读窗」。
+     2026-12-06 owner 定的口径：「回忆录就是一个 HTML 文件，手机 APP 只是给这个文件加一个阅读窗」。
+     所以这里不再有原生的段落 TextView / 字体选择 / 分段目录 / 选段生成长图：
+     正文、目录、锚点跳转、A± 字号、深色模式全在那一份 HTML 里，双端共用同一份排版。
+     长按选字、复制走系统 WebView 自带能力（owner：长图可以不要，能自由选择就行）。
+     离线：服务端渲染好的整页 HTML 会存成本机文件，下次断网直接读它。 -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_parchment">
+
+    <WebView
+        android:id="@+id/webBook"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <!-- 正在翻开 / 打不开时的提示，压在正文位置，不挡操作 -->
+    <TextView
+        android:id="@+id/tvHint"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal|top"
+        android:layout_marginTop="28dp"
+        android:gravity="center"
+        android:paddingStart="24dp"
+        android:paddingEnd="24dp"
+        android:textColor="@color/text_secondary"
+        android:textSize="16sp"
+        android:visibility="gone" />
+</FrameLayout>

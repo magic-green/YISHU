@@ -1,0 +1,6 @@
+{
+  "versionName": "1.0.0",
+  "versionCode": 1,
+  "notes": "忆述 YISHU 开源版初始版本。",
+  "_comment": "双端唯一事实源：versionName 三段式 MAJOR.MINOR.PATCH；versionCode 每次发版 +1；鸿蒙 versionCode = versionCode * 10000。"
+}

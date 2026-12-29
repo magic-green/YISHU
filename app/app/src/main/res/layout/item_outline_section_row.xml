@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 结构树·节头（2026-11-30）。
+     owner：「分类太粗。同一个话题应该合并，同一类话题应该相邻。」
+     章下面因此多了一层「节」= 话题簇：家与亲人 / 上学读书 / 玩的事情 / 吃穿住行…
+     同一话题的事件集中在同一节里，节与节按固定话题顺序排，同类自然相邻。
+     节本身不能拖（拖乱了话题就不连贯了），但事件可以拖进来或拖走。 -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginStart="14dp"
+    android:layout_marginTop="10dp"
+    android:gravity="center_vertical"
+    android:orientation="horizontal">
+
+    <View
+        android:layout_width="3dp"
+        android:layout_height="15dp"
+        android:background="@color/warm_section" />
+
+    <TextView
+        android:id="@+id/tvSecTitle"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:layout_weight="1"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:textColor="@color/warm_section"
+        android:textSize="14sp"
+        android:textStyle="bold"
+        tools:text="玩的事情（一）" />
+
+    <TextView
+        android:id="@+id/tvSecCount"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textColor="@color/text_secondary"
+        android:textSize="11sp"
+        tools:text="10 件" />
+</LinearLayout>

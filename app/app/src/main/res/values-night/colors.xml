@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 2026-11-28 深色主题：夜读灯下的旧纸（暖褐底 + 米白字）
+         与 values/colors.xml 同名同序，系统切深色时自动整体换肤。
+         原则：底色只到 #14100C（不纯黑，长时间看不刺眼），
+               强调色用浅金（深底上比棕色清楚得多），
+               文字至少 #C9B79B，避免深字压深底。 -->
+
+    <color name="warm_primary">#D9A96E</color>
+    <color name="warm_primary_dark">#B8873F</color>
+    <color name="warm_accent">#E8C48F</color>
+    <color name="warm_red">#D9736B</color>
+    <color name="warm_red_dark">#B05750</color>
+    <color name="record_busy">#D9A96E</color>
+
+    <color name="bg_page">#14100C</color>
+    <color name="bg_card">#2A2119</color>
+    <color name="bg_tint">#211A14</color>
+
+    <color name="text_primary">#F2E9D8</color>
+    <color name="text_secondary">#C9B79B</color>
+    <color name="text_hint">#93826A</color>
+    <!-- 金底上的字：深褐，比白色对比更强 -->
+    <color name="text_on_primary">#1A1209</color>
+
+    <!-- 结构树「节」的标题色（2026-11-30）。深底上沿用浅金，8.88:1 -->
+    <color name="warm_section">#D9A96E</color>
+
+    <color name="divider">#3B2F23</color>
+    <color name="success">#7FBF9B</color>
+    <color name="warning">#E8C48F</color>
+
+    <color name="graph_node">#D9A96E</color>
+    <color name="graph_node_dim">#93826A</color>
+    <color name="graph_edge">#66D9A96E</color>
+
+    <!-- 图谱：人生阶段配色（深底上提亮一档） -->
+    <color name="chapter_1">#D9A96E</color>
+    <color name="chapter_2">#6FB08C</color>
+    <color name="chapter_3">#8FA0D9</color>
+    <color name="chapter_4">#E8C48F</color>
+    <color name="chapter_5">#B98FD0</color>
+    <color name="chapter_6">#9DBA6B</color>
+    <color name="graph_ego">#E8C48F</color>
+
+    <!-- 2026-11-28 阅读页「选中段落」的高亮底色（深底上用浅金半透明） -->
+    <color name="para_selected">#3DD9A96E</color>
+</resources>

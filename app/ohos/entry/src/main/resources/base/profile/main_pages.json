@@ -1,0 +1,11 @@
+{
+  "src": [
+    "pages/Index",
+    "pages/DocReaderPage",
+    "pages/PersonDetailPage",
+    "pages/BookPage",
+    "pages/ReviewPage",
+    "pages/SyncPage",
+    "pages/SettingsEntry"
+  ]
+}

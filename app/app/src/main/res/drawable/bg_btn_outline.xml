@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 次要按钮：空心描边（2026-11-30）。
+     结构页底部原来三颗按钮全是同一个琥珀实心，看不出哪颗是「主操作」。
+     现在「生成结构建议」= 空心（重排一次，次要），「保存结构」「按此成书」= 实心（主操作）。 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="@android:color/transparent" />
+    <stroke
+        android:width="1dp"
+        android:color="@color/warm_section" />
+    <corners android:radius="12dp" />
+</shape>

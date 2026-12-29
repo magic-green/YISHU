@@ -1,0 +1,20 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "忆述 · 口述回忆录 · Spoken Memoirs"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "忆述 · 口述回忆录 · Spoken Memoirs"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "忆述 Yishu"
+    },
+    {
+      "name": "mic_reason",
+      "value": "用于录制你的口述回忆"
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 结构树·章头（2026-11-28）。
+     owner：「结构树是组织我自己的事件而形成章节」——
+     章是事件的分组容器，所以章头要能改名、能删，拖整章就整章搬走。 -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="12dp"
+    android:background="@drawable/bg_card14"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingStart="10dp"
+    android:paddingTop="11dp"
+    android:paddingEnd="8dp"
+    android:paddingBottom="11dp">
+
+    <TextView
+        android:id="@+id/tvChapterHandle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:paddingEnd="8dp"
+        android:text="≡"
+        android:textColor="@color/warm_primary"
+        android:textSize="19sp" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/tvChapterTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textColor="@color/text_primary"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            tools:text="第 1 章　童年" />
+
+        <TextView
+            android:id="@+id/tvChapterMeta"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:textColor="@color/text_secondary"
+            android:textSize="11sp"
+            tools:text="8 节 · 31 件事" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/btnChRename"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_chip"
+        android:paddingStart="8dp"
+        android:paddingTop="4dp"
+        android:paddingEnd="8dp"
+        android:paddingBottom="4dp"
+        android:text="改名"
+        android:textColor="@color/warm_section"
+        android:textSize="11sp" />
+
+    <TextView
+        android:id="@+id/btnChDel"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="6dp"
+        android:paddingStart="6dp"
+        android:paddingTop="4dp"
+        android:paddingEnd="6dp"
+        android:paddingBottom="4dp"
+        android:text="删除"
+        android:textColor="@color/text_secondary"
+        android:textSize="11sp" />
+</LinearLayout>

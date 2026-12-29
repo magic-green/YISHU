@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  忆述 YISHU · APP 图标前景「年轮记忆」
+
+  意象：一圈圈同心弧＝一年年积累的记忆；缺口朝上，像还没讲完的故事；
+        中心暖铜金实心点＝「此刻的我」。
+  为什么这样画：
+  - 不用文字（小尺寸必糊），纯几何图形在 32px 下仍能认出；
+  - 三层弧线用不同粗细+透明度做出层次，避免纯色块的单薄感；
+  - 图形最大半径 32.75（viewport 108），落在 Android 自适应图标 72dp 安全区内，不会被裁。
+  注意：VectorDrawable 不支持 stroke-dasharray，弧线缺口用 A（圆弧）命令精确控制。
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- 外环：半径 31.6，顺时针 260°（缺 100°） -->
+    <path
+        android:pathData="M27.80,36.33 A31.6,31.6 0 1 1 41.15,82.87"
+        android:strokeColor="#D8A46A"
+        android:strokeWidth="2.3"
+        android:strokeLineCap="round"
+        android:strokeAlpha="0.42"
+        android:fillColor="#00000000" />
+
+    <!-- 中环：半径 23.6，顺时针 278°（缺 82°） -->
+    <path
+        android:pathData="M34.43,40.80 A23.6,23.6 0 1 1 38.02,71.37"
+        android:strokeColor="#D8A46A"
+        android:strokeWidth="3.2"
+        android:strokeLineCap="round"
+        android:strokeAlpha="0.72"
+        android:fillColor="#00000000" />
+
+    <!-- 内环：半径 16，顺时针 306°（缺 54°） -->
+    <path
+        android:pathData="M40.74,45.05 A16,16 0 1 1 38.97,59.47"
+        android:strokeColor="#D8A46A"
+        android:strokeWidth="4.2"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000" />
+
+    <!-- 中心光点：半径 8 -->
+    <path
+        android:pathData="M46,54 a8,8 0 1,0 16,0 a8,8 0 1,0 -16,0"
+        android:fillColor="#F2C88A" />
+
+</vector>
